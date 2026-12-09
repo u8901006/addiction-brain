@@ -9,6 +9,7 @@ import sys
 import os
 import time
 import argparse
+from html import escape
 from datetime import datetime, timezone, timedelta
 
 import httpx
@@ -16,9 +17,9 @@ import httpx
 API_BASE = os.environ.get(
     "NVIDIA_API_BASE", "https://integrate.api.nvidia.com/v1"
 )
-MODEL_NAME = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3-super-120b-a12b")
+MODEL_NAME = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
-FALLBACK_MODELS = ["nvidia/nemotron-3-nano-30b-a3b"]
+FALLBACK_MODELS = ["mistralai/mistral-large-4-1t-a52b"]
 
 SYSTEM_PROMPT = (
     "你是成癮醫學與心理學的文獻分析專家。你的任務是：\n"
@@ -202,15 +203,19 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
         "temperature": 1.0,
         "top_p": 0.95,
         "stream": False,
-        "chat_template_kwargs": {"enable_thinking": False},
         "max_tokens": 16384,
     }
 
     models_to_try = [MODEL_NAME] + FALLBACK_MODELS
 
-    for model in models_to_try:
+    for model in dict.fromkeys(models_to_try):
         payload["model"] = model
+        if model.startswith("nvidia/nemotron-"):
+            payload["chat_template_kwargs"] = {"enable_thinking": False}
+        else:
+            payload.pop("chat_template_kwargs", None)
         for attempt in range(3):
+            text = ""
             try:
                 print(
                     f"[INFO] Trying {model} (attempt {attempt + 1})...", file=sys.stderr
@@ -243,6 +248,7 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
                     f"[INFO] Analysis complete: {len(result.get('top_picks', []))} top picks, {len(result.get('all_papers', []))} total",
                     file=sys.stderr,
                 )
+                result["analysis_model"] = model
                 return result
 
             except json.JSONDecodeError as e:
@@ -254,6 +260,7 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
                 try:
                     result = json.loads(repaired)
                     print(f"[INFO] JSON repaired successfully", file=sys.stderr)
+                    result["analysis_model"] = model
                     return result
                 except json.JSONDecodeError as e2:
                     print(f"[WARN] Repair also failed: {e2}", file=sys.stderr)
@@ -500,7 +507,7 @@ def generate_html(analysis: dict) -> str:
   </div>
 
   <footer>
-    <span>資料來源：PubMed &middot; 分析模型：{MODEL_NAME}</span>
+    <span>資料來源：PubMed &middot; 分析模型：{escape(analysis.get('analysis_model', '未使用'))}</span>
     <span><a href="https://github.com/u8901006/addiction-brain">GitHub</a></span>
   </footer>
 </div>
@@ -521,19 +528,19 @@ def main():
     )
     args = parser.parse_args()
 
-    if not args.api_key:
-        print(
-            "[ERROR] No API key provided. Set NVIDIA_API_KEY env var or use --api-key",
-            file=sys.stderr,
-        )
-        sys.exit(1)
-
     papers_data = load_papers(args.input)
-    if not papers_data or not papers_data.get("papers"):
-        print("[WARN] No papers found, generating empty report", file=sys.stderr)
-        tz_taipei = timezone(timedelta(hours=8))
+    if (
+        not isinstance(papers_data, dict)
+        or not isinstance(papers_data.get("papers"), list)
+        or type(papers_data.get("count")) is not int
+        or papers_data["count"] != len(papers_data["papers"])
+    ):
+        sys.exit("[ERROR] Invalid PubMed input; refusing to generate report")
+
+    if not papers_data["papers"]:
+        print("[INFO] PubMed search completed with no new papers", file=sys.stderr)
         analysis = {
-            "date": datetime.now(tz_taipei).strftime("%Y-%m-%d"),
+            "date": papers_data["date"],
             "market_summary": "今日 PubMed 暫無新的成癮醫學文獻更新。請明天再查看。",
             "top_picks": [],
             "all_papers": [],
@@ -541,6 +548,8 @@ def main():
             "topic_distribution": {},
         }
     else:
+        if not args.api_key:
+            sys.exit("[ERROR] Set NVIDIA_API_KEY or use --api-key")
         analysis = analyze_papers(args.api_key, papers_data)
         if not analysis:
             print("[ERROR] Analysis failed, cannot generate report", file=sys.stderr)
