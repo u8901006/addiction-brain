@@ -51,6 +51,8 @@ jobs:
           echo "Date: $(cat $GITHUB_OUTPUT | grep target | cut -d= -f2)"
 
       - name: Fetch papers from PubMed
+        env:
+          NCBI_API_KEY: ${{ secrets.NCBI_API_KEY }}
         run: |
           python scripts/fetch_papers.py \
             --days 7 \
@@ -59,29 +61,21 @@ jobs:
             --output papers.json \
             --pmid-file docs/published_pmids.json \
             --keep-days 7
-        continue-on-error: true
 
       - name: Check papers data
         id: papers
         run: |
-          if [ -f papers.json ] && grep -q '"count"' papers.json; then
-            COUNT=$(python -c "import json; print(json.load(open('papers.json')).get('count',0))")
-            echo "count=$COUNT" >> $GITHUB_OUTPUT
-            echo "Papers found: $COUNT"
-          else
-            echo "count=0" >> $GITHUB_OUTPUT
-            echo '{"date":"${{ steps.date.outputs.target }}","count":0,"papers":[]}' > papers.json
-            echo "No papers found, will generate empty report"
-          fi
+          COUNT=$(python -c 'import json; print(json.load(open("papers.json"))["count"])')
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          echo "Papers found: $COUNT"
 
-      - name: Generate report with NVIDIA NIM Nemotron 3
+      - name: Generate report with NVIDIA NIM
         env:
           NVIDIA_API_KEY: ${{ secrets.NVIDIA_API_KEY }}
         run: |
           python scripts/generate_report.py \
             --input papers.json \
-            --output docs/addiction-${{ steps.date.outputs.target }}.html \
-            --api-key "$NVIDIA_API_KEY"
+            --output docs/addiction-${{ steps.date.outputs.target }}.html
 
       - name: Generate index page
         run: python scripts/generate_index.py

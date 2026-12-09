@@ -12,8 +12,10 @@ import argparse
 import xml.etree.ElementTree as ET
 from datetime import datetime, timezone, timedelta
 from urllib.request import urlopen, Request
-from urllib.error import URLError
-from urllib.parse import quote_plus
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from email.utils import parsedate_to_datetime
+import time
 
 PUBMED_SEARCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
 PUBMED_FETCH = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi"
@@ -169,45 +171,108 @@ def build_extra_queries(days: int = 7) -> list[str]:
     return queries
 
 
+class PubMedError(RuntimeError):
+    """A search or fetch did not complete; this is not a zero-result day."""
+
+
+MAX_ATTEMPTS = 4
+MAX_RETRY_DELAY = 60
+REQUEST_INTERVAL = 0.4  # Stay below NCBI's unauthenticated 3 requests/sec limit.
+
+
+def retry_delay(retry_after: str | None, attempt: int) -> float:
+    delay = 2 ** attempt
+    if retry_after:
+        try:
+            seconds = int(retry_after)
+        except ValueError:
+            try:
+                deadline = parsedate_to_datetime(retry_after)
+                seconds = (deadline - datetime.now(timezone.utc)).total_seconds()
+            except (TypeError, ValueError, OverflowError):
+                return delay
+        # Do not retry sooner than the server asks. If it asks for longer than
+        # our budget, stop the run instead.
+        delay = max(delay, seconds)
+    return delay
+
+
+def pubmed_request(endpoint: str, params: dict, operation: str, timeout: int) -> str:
+    params = {"db": "pubmed", **params}
+    api_key = os.environ.get("NCBI_API_KEY")
+    if api_key:
+        params["api_key"] = api_key
+    request = Request(f"{endpoint}?{urlencode(params)}", headers=HEADERS)
+    for attempt in range(MAX_ATTEMPTS):
+        time.sleep(REQUEST_INTERVAL)
+        retry_after = None
+        try:
+            with urlopen(request, timeout=timeout) as response:
+                return response.read().decode("utf-8")
+        except HTTPError as exc:
+            with exc:
+                failure = f"HTTP {exc.code}"
+                retry_after = exc.headers.get("Retry-After") if exc.headers else None
+                if exc.code not in {429, 500, 502, 503, 504}:
+                    raise PubMedError(f"{operation}: {failure}") from None
+        except (URLError, TimeoutError, ConnectionError) as exc:
+            failure = type(exc).__name__
+        if attempt + 1 == MAX_ATTEMPTS:
+            raise PubMedError(f"{operation}: {failure} after {MAX_ATTEMPTS} attempts")
+        delay = retry_delay(retry_after, attempt)
+        if delay > MAX_RETRY_DELAY:
+            raise PubMedError(f"{operation}: {failure}; Retry-After exceeds retry budget")
+        print(f"[WARN] {operation}: {failure}; retrying in {delay:.1f}s", file=sys.stderr)
+        time.sleep(delay)
+
+
 def search_papers(query: str, retmax: int = 50) -> list[str]:
-    params = (
-        f"?db=pubmed&term={quote_plus(query)}&retmax={retmax}&sort=date&retmode=json"
+    response = pubmed_request(
+        PUBMED_SEARCH,
+        {"term": query, "retmax": retmax, "sort": "date", "retmode": "json"},
+        "PubMed search",
+        timeout=30,
     )
-    url = PUBMED_SEARCH + params
     try:
-        req = Request(url, headers=HEADERS)
-        with urlopen(req, timeout=30) as resp:
-            data = json.loads(resp.read().decode())
-        return data.get("esearchresult", {}).get("idlist", [])
-    except Exception as e:
-        print(f"[ERROR] PubMed search failed: {e}", file=sys.stderr)
-        return []
+        result = json.loads(response)["esearchresult"]
+        pmids = result["idlist"]
+        count = int(result["count"])
+        if (
+            "error" in result
+            or count < 0
+            or not isinstance(pmids, list)
+            or len(pmids) != min(count, retmax)
+            or any(not isinstance(pmid, str) or not pmid.isdecimal() for pmid in pmids)
+        ):
+            raise ValueError("invalid PMID list")
+        return pmids
+    except (KeyError, TypeError, ValueError) as exc:
+        raise PubMedError("PubMed search returned invalid or incomplete results") from exc
 
 
 def fetch_details(pmids: list[str]) -> list[dict]:
     if not pmids:
         return []
-    ids = ",".join(pmids)
-    params = f"?db=pubmed&id={ids}&retmode=xml"
-    url = PUBMED_FETCH + params
-    try:
-        req = Request(url, headers=HEADERS)
-        with urlopen(req, timeout=60) as resp:
-            xml_data = resp.read().decode()
-    except Exception as e:
-        print(f"[ERROR] PubMed fetch failed: {e}", file=sys.stderr)
-        return []
-
+    xml_data = pubmed_request(
+        PUBMED_FETCH, {"id": ",".join(pmids), "retmode": "xml"}, "PubMed fetch", timeout=60
+    )
     papers = []
     try:
         root = ET.fromstring(xml_data)
-        for article in root.findall(".//PubmedArticle"):
-            medline = article.find(".//MedlineCitation")
-            art = medline.find(".//Article") if medline else None
+        if root.tag != "PubmedArticleSet" or root.find(".//ERROR") is not None:
+            raise PubMedError("PubMed fetch returned an unexpected response")
+        for article in root:
+            if article.tag == "PubmedArticle":
+                medline = article.find("MedlineCitation")
+                art = medline.find("Article") if medline is not None else None
+            elif article.tag == "PubmedBookArticle":
+                medline = art = article.find("BookDocument")
+            else:
+                continue
             if art is None:
                 continue
 
-            title_el = art.find(".//ArticleTitle")
+            title_el = art.find("ArticleTitle")
             title = (
                 (title_el.text or "").strip()
                 if title_el is not None and title_el.text
@@ -224,7 +289,9 @@ def fetch_details(pmids: list[str]) -> list[dict]:
                     abstract_parts.append(text)
             abstract = " ".join(abstract_parts)[:2000]
 
-            journal_el = art.find(".//Journal/Title")
+            journal_el = art.find("Journal/Title")
+            if journal_el is None:
+                journal_el = art.find("Book/BookTitle")
             journal = (
                 (journal_el.text or "").strip()
                 if journal_el is not None and journal_el.text
@@ -240,7 +307,7 @@ def fetch_details(pmids: list[str]) -> list[dict]:
                 parts = [p for p in [year, month, day] if p]
                 date_str = " ".join(parts)
 
-            pmid_el = medline.find(".//PMID")
+            pmid_el = medline.find("PMID")
             pmid = pmid_el.text if pmid_el is not None else ""
             link = f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/" if pmid else ""
 
@@ -261,8 +328,11 @@ def fetch_details(pmids: list[str]) -> list[dict]:
                 }
             )
     except ET.ParseError as e:
-        print(f"[ERROR] XML parse failed: {e}", file=sys.stderr)
+        raise PubMedError("PubMed fetch returned malformed XML") from e
 
+    returned = {paper["pmid"] for paper in papers}
+    if returned != set(pmids) or len(papers) != len(returned):
+        raise PubMedError("PubMed fetch did not return exactly the requested PMIDs")
     return papers
 
 
@@ -345,24 +415,7 @@ def main():
         all_pmids = [p for p in all_pmids if p not in published]
         print(f"[INFO] Deduplicated: {before} → {len(all_pmids)} (removed {before - len(all_pmids)} already published)", file=sys.stderr)
 
-    if not all_pmids:
-        print("NO_CONTENT", file=sys.stderr)
-        if args.json:
-            print(
-                json.dumps(
-                    {
-                        "date": datetime.now(timezone(timedelta(hours=8))).strftime(
-                            "%Y-%m-%d"
-                        ),
-                        "count": 0,
-                        "papers": [],
-                    },
-                    ensure_ascii=False,
-                    indent=2,
-                )
-            )
-        return
-
+    # A verified zero-result day uses the same output path as a normal day.
     papers = fetch_details(all_pmids)
     print(f"[INFO] Fetched details for {len(papers)} papers", file=sys.stderr)
 
@@ -382,6 +435,8 @@ def main():
         print(f"[INFO] Saved to {args.output}", file=sys.stderr)
 
     published_pmids_to_save = [p["pmid"] for p in papers if p.get("pmid")]
+    if not published_pmids_to_save:
+        return
     pmid_dir = os.path.dirname(args.pmid_file)
     if pmid_dir:
         os.makedirs(pmid_dir, exist_ok=True)
@@ -389,4 +444,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except PubMedError as exc:
+        sys.exit(f"[ERROR] {exc}")
