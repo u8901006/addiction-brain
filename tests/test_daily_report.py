@@ -1,6 +1,7 @@
 import io
 import json
 import os
+import re
 from pathlib import Path
 import runpy
 import sys
@@ -17,6 +18,9 @@ from scripts import generate_report as report
 
 SCRIPTS = Path(__file__).resolve().parents[1] / "scripts"
 EMPTY = b'{"esearchresult":{"count":"0","idlist":[]}}'
+PAPERS = {"count": 1, "papers": [
+    {"pmid": "123", "title": "Original & complete title", "journal": "Source journal", "abstract": "Provided abstract"}
+]}
 ONE = b'{"esearchresult":{"count":"1","idlist":["123"]}}'
 XML = b"<PubmedArticleSet><PubmedArticle><MedlineCitation><PMID>123</PMID><Article><ArticleTitle>Study</ArticleTitle></Article></MedlineCitation></PubmedArticle></PubmedArticleSet>"
 
@@ -126,17 +130,56 @@ class ReportTests(unittest.TestCase):
 
     def test_410_switches_to_fallback_and_credits_it(self):
         request = httpx.Request("POST", "https://example.test")
-        ok = httpx.Response(200, json={"choices":[{"message":{"content":'{"market_summary":"report"}'}}]}, request=request)
+        ok = httpx.Response(200, json={"choices":[{"message":{"content":'{"market_summary":"report","top_picks":[{"pmid":"123"}],"all_papers":[]}'}}]}, request=request)
         retired = httpx.Response(410, request=request)
-        html, payloads = self.run_report({"count": 1, "papers": [{"pmid": "123"}]}, [retired, ok])
+        html, payloads = self.run_report(PAPERS, [retired, ok])
         self.assertEqual([p["model"] for p in payloads], [report.MODEL_NAME, report.FALLBACK_MODELS[0]])
         self.assertNotIn("chat_template_kwargs", payloads[1])
         self.assertIn(f"分析模型：{report.FALLBACK_MODELS[0]}", html)
 
+    def test_model_bibliography_is_replaced_in_rendered_output(self):
+        generated = {"top_picks": [{"pmid": 123, "title_zh": "Wrong headline",
+                     "title_en": "Wrong original title", "journal": "Wrong journal",
+                     "url": "https://other.example/", "summary": "摘要"}],
+                     "all_papers": []}
+        response = httpx.Response(200, json={"choices":[{"message":{"content":json.dumps(generated)}}]},
+                                  request=httpx.Request("POST", "https://example.test"))
+        html, calls = self.run_report(PAPERS, [response])
+        for value in ("Original &amp; complete title", "Source journal", "https://pubmed.ncbi.nlm.nih.gov/123/", "摘要"):
+            self.assertIn(value, html)
+        for value in ("Wrong headline", "Wrong original title", "Wrong journal", "other.example"):
+            self.assertNotIn(value, html)
+        self.assertIn('"pmid": "123"', calls[0]["messages"][1]["content"])
+
+    def test_unknown_and_duplicate_pmids_are_rejected(self):
+        sources = {"123": PAPERS["papers"][0]}
+        for top, others in (([{"pmid": "456"}], []),
+                            ([{"pmid": "123"}], [{"pmid": 123}]),
+                            ([{}], []), ([], [])):
+            with self.subTest(top=top, others=others), self.assertRaises(report.BibliographyError):
+                report.bind_pubmed_sources({"top_picks": top, "all_papers": others}, sources)
+
+    def test_missing_abstract_hides_unsubstantiated_analysis(self):
+        sources = {"123": {**PAPERS["papers"][0], "abstract": ""}}
+        model = {"top_picks": [{"pmid": "123", "summary": "猜測", "pico": {"outcome": "猜測"},
+                                "clinical_utility": "高", "tags": ["猜測"]}], "all_papers": []}
+        result = report.bind_pubmed_sources(model, sources)
+        html = report.generate_html(result)
+        self.assertIn("PubMed 未提供摘要", html)
+        self.assertNotIn("猜測", html)
+        self.assertIn("未評估", html)
+
+    def test_unknown_pmid_does_not_publish(self):
+        payload = {"top_picks": [{"pmid": "456"}], "all_papers": []}
+        response = httpx.Response(200, json={"choices":[{"message":{"content":json.dumps(payload)}}]},
+                                  request=httpx.Request("POST", "https://example.test"))
+        _, calls = self.run_report(PAPERS, [response] * 6, expected_error=True)
+        self.assertEqual(len(calls), 6)
+
     def test_both_models_fail_without_writing_html(self):
         request = httpx.Request("POST", "https://example.test")
         retired = httpx.Response(410, request=request)
-        _, calls = self.run_report({"count": 1, "papers": [{"pmid": "123"}]},
+        _, calls = self.run_report(PAPERS,
                                    [retired, retired], expected_error=True)
         self.assertEqual(len(calls), 2)
 
@@ -148,6 +191,36 @@ class ReportTests(unittest.TestCase):
         html, calls = self.run_report({"date": "2026-12-09", "count": 0, "papers": []})
         self.assertIn("暫無新的成癮醫學文獻", html)
         self.assertFalse(calls)
+
+
+class CorrectionsTests(unittest.TestCase):
+    def test_corrected_archives_keep_sources_and_show_errata(self):
+        root = SCRIPTS.parent / "docs"
+        source_ids = {
+            11: set("43162360 43162296 43160780 43158748 43159812 43159025 43158207 43160802 43159504 43158614 42716381 43160665".split()),
+            12: set("43168501 43168310 43166239 43169143 43170630 43165221 43170621 43166560 30969646 43167986 43169391".split()),
+        }
+        expected = {
+            11: {"42716381": ("Human behavioral pharmacology of cannabis", "GHB"),
+                 "43162296": ("HIV 陰性", "諾如病毒")},
+            12: {"30969646": ("不能據此推論", "阿片替代"),
+                 "43167986": ("ketamine 組比 etomidate 組", "環戊培肟"),
+                 "43168501": ("bupropion 組的第 1 週", "cytisine 組在短期"),
+                 "43170630": ("目前證據不足", "安塔米達特")},
+        }
+        for day, cards in expected.items():
+            html = (root / f"addiction-2026-12-{day}.html").read_text()
+            self.assertIn("勘誤", html)
+            by_pmid = {}
+            for card in re.split(r'<div class="news-card(?: featured)?">', html)[1:]:
+                match = re.search(r"pubmed\.ncbi\.nlm\.nih\.gov/(\d+)/", card)
+                if match:
+                    self.assertNotIn(match[1], by_pmid)
+                    by_pmid[match[1]] = card
+            self.assertEqual(set(by_pmid), source_ids[day])
+            for pmid, (correct, incorrect) in cards.items():
+                self.assertIn(correct, by_pmid[pmid])
+                self.assertNotIn(incorrect, by_pmid[pmid])
 
 
 if __name__ == "__main__":

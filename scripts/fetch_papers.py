@@ -273,11 +273,7 @@ def fetch_details(pmids: list[str]) -> list[dict]:
                 continue
 
             title_el = art.find("ArticleTitle")
-            title = (
-                (title_el.text or "").strip()
-                if title_el is not None and title_el.text
-                else ""
-            )
+            title = "".join(title_el.itertext()).strip() if title_el is not None else ""
 
             abstract_parts = []
             for abs_el in art.findall(".//Abstract/AbstractText"):
