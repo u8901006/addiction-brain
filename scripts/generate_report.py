@@ -9,6 +9,7 @@ import sys
 import os
 import time
 import argparse
+import re
 from html import escape
 from datetime import datetime, timezone, timedelta
 
@@ -25,12 +26,12 @@ SYSTEM_PROMPT = (
     "你是成癮醫學與心理學的文獻分析專家。你的任務是：\n"
     "1. 從給到的文獻資料中，篩選出最具當時臨床意義與研究價值的文章\n"
     "2. 每篇文章必須提供中文摘要、關鍵發現、PICO 分析\n"
-    "3. 評估其臨床實用性（高/中/低）\n"
+    "3. 評估其臨床實用性（高/中/低），不要提出用藥建議\n"
     "4. 生成適合醫療人員閱讀的報告\n\n"
     "輸出格式要求：\n"
     "- 語言：中文（台灣用語）\n"
     "- 專業但易讀\n"
-    "- 每篇文章須包含：中文標題、一句話總結、PICO分析、臨床實用性、原文連結\n"
+    "- 每篇文章須包含：PMID、一句話總結、PICO分析及臨床實用性；書目由程式帶入\n"
     "- 最後提供今日 TOP 3（最重要/最具影響臨床實用的文章）\n"
     "回傳格式必須是 JSON，不要用 markdown code block 包裹。"
 )
@@ -119,19 +120,67 @@ def load_papers(input_path: str) -> dict:
     return data
 
 
+class BibliographyError(ValueError):
+    """A model result cannot be reliably joined to its PubMed sources."""
+
+
+def bind_pubmed_sources(analysis: dict, sources: dict) -> dict:
+    """Keep generated analysis separate from authoritative bibliographic fields."""
+    if not isinstance(analysis, dict):
+        raise BibliographyError("Expected a report object")
+    seen = set()
+    result = dict(analysis)
+    for section in ("top_picks", "all_papers"):
+        entries = analysis.get(section)
+        if not isinstance(entries, list):
+            raise BibliographyError(f"Missing or invalid {section}")
+        bound = []
+        for entry in entries:
+            pmid = entry.get("pmid") if isinstance(entry, dict) else None
+            if type(pmid) is int:
+                pmid = str(pmid)
+            if not isinstance(pmid, str) or pmid not in sources:
+                raise BibliographyError("Unknown or missing PMID")
+            if pmid in seen:
+                raise BibliographyError("Duplicate PMID across report cards")
+            seen.add(pmid)
+            source = sources[pmid]
+            card = {k: v for k, v in entry.items() if k != "title_zh"}
+            card.update(
+                pmid=pmid,
+                title_en=source["title"],
+                journal=source["journal"],
+                url=f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/",
+            )
+            if not source["abstract"].strip():
+                card["summary"] = "PubMed 未提供摘要，請查閱原文。"
+                for field in ("pico", "tags", "clinical_utility", "utility_reason"):
+                    card.pop(field, None)
+            bound.append(card)
+        result[section] = bound
+    if not seen:
+        raise BibliographyError("Model returned no source-linked cards")
+    return result
+
+
 def analyze_papers(api_key: str, papers_data: dict) -> dict:
     tz_taipei = timezone(timedelta(hours=8))
     date_str = papers_data.get("date", datetime.now(tz_taipei).strftime("%Y-%m-%d"))
     paper_count = papers_data.get("count", 0)
-    trimmed_papers = []
-    for p in papers_data.get("papers", [])[:25]:
-        trimmed_papers.append({
-            "title": p.get("title", ""),
+    sources = {}
+    for p in papers_data["papers"][:25]:
+        pmid = str(p.get("pmid", ""))
+        title = p.get("title", "").strip()
+        if not re.fullmatch(r"[1-9][0-9]*", pmid) or not title or pmid in sources:
+            raise BibliographyError("Invalid or duplicate PubMed source metadata")
+        sources[pmid] = {
+            "pmid": pmid,
+            "title": title,
             "journal": p.get("journal", ""),
-            "abstract": p.get("abstract", "")[:500],
-            "url": p.get("url", ""),
+            "abstract": p.get("abstract", "")[:2000],
             "keywords": p.get("keywords", [])[:5],
-        })
+        }
+    trimmed_papers = list(sources.values())
     papers_text = json.dumps(
         trimmed_papers, ensure_ascii=False, indent=2
     )
@@ -146,9 +195,7 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
   "top_picks": [
     {{
       "rank": 1,
-      "title_zh": "中文標題",
-      "title_en": "English Title",
-      "journal": "期刊名稱",
+      "pmid": "原始文獻的 PMID",
       "summary": "一句話總結（中文，點出核心發現與臨床意義）",
       "pico": {{
         "population": "研究對象",
@@ -159,19 +206,15 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
       "clinical_utility": "高/中/低",
       "utility_reason": "簡短說明為何這樣評分",
       "tags": ["標籤1", "標籤2"],
-      "url": "文章連結",
       "emoji": "合適emoji"
     }}
   ],
   "all_papers": [
     {{
-      "title_zh": "中文標題",
-      "title_en": "English Title",
-      "journal": "期刊名稱",
+      "pmid": "原始文獻的 PMID",
       "summary": "一句話總結",
       "clinical_utility": "高/中/低",
       "tags": ["標籤1"],
-      "url": "連結",
       "emoji": "emoji"
     }}
   ],
@@ -181,6 +224,8 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
     "行為成癮": 2
   }}
 }}
+
+僅依同一 PMID 的摘要轉述；藥名保留英文通用名。不要推論原文未支持的適應症、因果或療效；摘要缺漏時不要猜測。每個 PMID 只能出現一次，不可輸出未提供的 PMID。
 
 原始文獻資料：
 {papers_text}
@@ -243,7 +288,8 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
                     print(f"[WARN] Response truncated (finish_reason=length), attempting repair...", file=sys.stderr)
                     text = repair_json(text)
 
-                result = json.loads(text)
+                result = bind_pubmed_sources(json.loads(text), sources)
+                result["date"] = date_str
                 print(
                     f"[INFO] Analysis complete: {len(result.get('top_picks', []))} top picks, {len(result.get('all_papers', []))} total",
                     file=sys.stderr,
@@ -258,14 +304,18 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
                 )
                 repaired = repair_json(text)
                 try:
-                    result = json.loads(repaired)
+                    result = bind_pubmed_sources(json.loads(repaired), sources)
+                    result["date"] = date_str
                     print(f"[INFO] JSON repaired successfully", file=sys.stderr)
                     result["analysis_model"] = model
                     return result
-                except json.JSONDecodeError as e2:
+                except (json.JSONDecodeError, BibliographyError) as e2:
                     print(f"[WARN] Repair also failed: {e2}", file=sys.stderr)
                 if attempt < 2:
                     time.sleep(10)
+                continue
+            except BibliographyError as e:
+                print(f"[WARN] Invalid PubMed citations from {model}: {e}", file=sys.stderr)
                 continue
             except httpx.HTTPStatusError as e:
                 print(
@@ -314,7 +364,7 @@ def generate_html(analysis: dict) -> str:
         tags_html = "".join(
             f'<span class="tag">{t}</span>' for t in pick.get("tags", [])
         )
-        util = pick.get("clinical_utility", "中")
+        util = pick.get("clinical_utility", "未評估")
         utility_class = (
             "utility-high"
             if util == "高"
@@ -336,10 +386,10 @@ def generate_html(analysis: dict) -> str:
           <div class="card-header">
             <span class="rank-badge">#{pick.get("rank", "")}</span>
             <span class="emoji-icon">{pick.get("emoji", "📄")}</span>
-            <span class="{utility_class}">{util}實用性</span>
+            <span class="{utility_class}">{util}</span>
           </div>
-          <h3>{pick.get("title_zh", pick.get("title_en", ""))}</h3>
-          <p class="journal-source">{pick.get("journal", "")} &middot; {pick.get("title_en", "")}</p>
+          <h3>{escape(pick["title_en"])}</h3>
+          <p class="journal-source">{escape(pick["journal"])}</p>
           <p>{pick.get("summary", "")}</p>
           {pico_html}
           <div class="card-footer">
@@ -353,7 +403,7 @@ def generate_html(analysis: dict) -> str:
         tags_html = "".join(
             f'<span class="tag">{t}</span>' for t in paper.get("tags", [])
         )
-        util = paper.get("clinical_utility", "中")
+        util = paper.get("clinical_utility", "未評估")
         utility_class = (
             "utility-high"
             if util == "高"
@@ -365,8 +415,8 @@ def generate_html(analysis: dict) -> str:
             <span class="emoji-sm">{paper.get("emoji", "📄")}</span>
             <span class="{utility_class} utility-sm">{util}</span>
           </div>
-          <h3>{paper.get("title_zh", paper.get("title_en", ""))}</h3>
-          <p class="journal-source">{paper.get("journal", "")}</p>
+          <h3>{escape(paper["title_en"])}</h3>
+          <p class="journal-source">{escape(paper["journal"])}</p>
           <p>{paper.get("summary", "")}</p>
           <div class="card-footer">
             {tags_html}
@@ -507,6 +557,7 @@ def generate_html(analysis: dict) -> str:
   </div>
 
   <footer>
+    <span>摘要由 AI 產生，未經臨床審閱，請以原文為準。</span>
     <span>資料來源：PubMed &middot; 分析模型：{escape(analysis.get('analysis_model', '未使用'))}</span>
     <span><a href="https://github.com/u8901006/addiction-brain">GitHub</a></span>
   </footer>
@@ -550,7 +601,10 @@ def main():
     else:
         if not args.api_key:
             sys.exit("[ERROR] Set NVIDIA_API_KEY or use --api-key")
-        analysis = analyze_papers(args.api_key, papers_data)
+        try:
+            analysis = analyze_papers(args.api_key, papers_data)
+        except BibliographyError as exc:
+            sys.exit(f"[ERROR] {exc}")
         if not analysis:
             print("[ERROR] Analysis failed, cannot generate report", file=sys.stderr)
             sys.exit(1)
