@@ -134,7 +134,7 @@ class ReportTests(unittest.TestCase):
         retired = httpx.Response(410, request=request)
         html, payloads = self.run_report(PAPERS, [retired, ok])
         self.assertEqual([p["model"] for p in payloads], [report.MODEL_NAME, report.FALLBACK_MODELS[0]])
-        self.assertNotIn("chat_template_kwargs", payloads[1])
+        self.assertEqual(payloads[1].get("chat_template_kwargs"), {"enable_thinking": False})
         self.assertIn(f"分析模型：{report.FALLBACK_MODELS[0]}", html)
 
     def test_model_bibliography_is_replaced_in_rendered_output(self):
@@ -151,13 +151,21 @@ class ReportTests(unittest.TestCase):
             self.assertNotIn(value, html)
         self.assertIn('"pmid": "123"', calls[0]["messages"][1]["content"])
 
-    def test_unknown_and_duplicate_pmids_are_rejected(self):
+    def test_unknown_and_missing_pmids_are_rejected(self):
         sources = {"123": PAPERS["papers"][0]}
         for top, others in (([{"pmid": "456"}], []),
-                            ([{"pmid": "123"}], [{"pmid": 123}]),
                             ([{}], []), ([], [])):
             with self.subTest(top=top, others=others), self.assertRaises(report.BibliographyError):
                 report.bind_pubmed_sources({"top_picks": top, "all_papers": others}, sources)
+
+    def test_duplicate_pmids_keep_first_card_only(self):
+        sources = {"123": PAPERS["papers"][0]}
+        result = report.bind_pubmed_sources(
+            {"top_picks": [{"pmid": "123", "summary": "first"}],
+             "all_papers": [{"pmid": 123, "summary": "repeat"}, {"pmid": "123", "summary": "again"}]},
+            sources)
+        self.assertEqual([c["summary"] for c in result["top_picks"]], ["first"])
+        self.assertEqual(result["all_papers"], [])
 
     def test_missing_abstract_hides_unsubstantiated_analysis(self):
         sources = {"123": {**PAPERS["papers"][0], "abstract": ""}}
