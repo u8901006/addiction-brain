@@ -20,7 +20,9 @@ API_BASE = os.environ.get(
 )
 MODEL_NAME = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
-FALLBACK_MODELS = ["mistralai/mistral-large-4-1t-a52b"]
+# mistralai/mistral-large-4-1t-a52b was retired by NVIDIA on 2026-12-15
+# and now returns HTTP 410 Gone.
+FALLBACK_MODELS = ["nvidia/nemotron-3-ultra-550b-a55b"]
 
 SYSTEM_PROMPT = (
     "你是成癮醫學與心理學的文獻分析專家。你的任務是：\n"
@@ -142,7 +144,10 @@ def bind_pubmed_sources(analysis: dict, sources: dict) -> dict:
             if not isinstance(pmid, str) or pmid not in sources:
                 raise BibliographyError("Unknown or missing PMID")
             if pmid in seen:
-                raise BibliographyError("Duplicate PMID across report cards")
+                # Keep the first card for a PMID and drop repeats, instead of
+                # rejecting the whole report over one duplicated card.
+                print(f"[WARN] Dropped duplicate card for PMID {pmid}", file=sys.stderr)
+                continue
             seen.add(pmid)
             source = sources[pmid]
             card = {k: v for k, v in entry.items() if k != "title_zh"}

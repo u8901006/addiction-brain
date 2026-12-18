@@ -7,7 +7,7 @@
 ```
 GitHub Actions (每日 11:00 台北時間)
   → fetch_papers.py (PubMed API)
-  → generate_report.py (NVIDIA NIM AI 分析；主模型：nvidia/nemotron-3.5-lightning-30b-a3b；備援：mistralai/mistral-large-4-1t-a52b)
+  → generate_report.py (NVIDIA NIM AI 分析；主模型：nvidia/nemotron-3.5-lightning-30b-a3b；備援：nvidia/nemotron-3-ultra-550b-a55b)
   → docs/addiction-YYYY-MM-DD.html
   → docs/index.html
   → GitHub Pages
