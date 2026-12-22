@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Addiction Brain &middot; 成癮醫學文獻日報 &middot; 2026年12月22日</title>
+<meta name="description" content="2026年12月22日 成癮醫學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f1117; --surface: #1a1d27; --line: #2a2d3a; --text: #e8e6e3; --muted: #9ca3af; --accent: #22d3ee; --accent-soft: rgba(34,211,238,0.12); --accent-warm: #f97316; --card-bg: rgba(26,29,39,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: linear-gradient(135deg, #0f1117 0%, #1a1040 50%, #0f1117 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #6366f1); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(34,211,238,0.3); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid rgba(34,211,238,0.3); color: var(--accent); }
+  .badge-count { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); color: #818cf8; }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); backdrop-filter: blur(12px); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(8px); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: rgba(34,211,238,0.3); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), #6366f1); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(34,211,238,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #34d399; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(52,211,153,0.12); border-radius: 4px; }
+  .utility-mid { color: #fbbf24; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(251,191,36,0.12); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(156,163,175,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,17,23,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), #6366f1); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(34,211,238,0.2); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(34,211,238,0.2); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #6366f1); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(8px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Addiction Brain &middot; 成癮醫學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月22日</span>
+        <span class="badge badge-count">📊 14 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA NIM Nemotron 3</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於針對弱勢族群的尼古丁成癮治療、大腦神經機制研究、以及藥物戒斷與認知恢復的臨床實踐。尤其注意到針對弱勢族群的電子煙與伐尼克林比較研究，以及針對大麻使用障礙的功能性腦成像分析，反映了成癮醫學在個體化醫療與生物標誌物探索上的雙向發展。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">💡</span>
+            <span class="utility-high">高</span>
+          </div>
+          <h3>Nicotine vaping products vs. varenicline for smoking cessation among people experiencing social disadvantage in Australia: A study protocol for a randomised controlled trial (Break the Habit Study).</h3>
+          <p class="journal-source">Addiction (Abingdon, England)</p>
+          <p>在澳洲弱勢族群中，尼古丁電子煙與伐尼克林在戒煙效果與成本效益上的直接比較研究，旨在填補社會經濟劣勢人群戒煙介入有效性的證據空白。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">每日吸煙、有政府津貼需求（代理社會經濟劣勢）的成年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">尼古丁電子煙（40mg/ml尼古丁鹽，烟草與薄荷口味）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">伐尼克林</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">6個月連續性戒煙率、成本效益分析</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">尼古丁</span><span class="tag">戒煙</span><span class="tag">弱勢族群</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223645/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中</span>
+          </div>
+          <h3>Cannabis cue reactivity in individuals with cannabis use disorder: A functional magnetic resonance imaging study.</h3>
+          <p class="journal-source">Addiction (Abingdon, England)</p>
+          <p>比較大麻使用障礙患者與非使用者的功能性磁共振影像反應，發現雙側優腦皮質與後顳小腦激活增強，但未發現與症狀嚴重度的顯著相關性，提示神經反應模式可能獨立於臨床嚴重度。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">符合大麻使用障礙診斷的常規使用者與非使用者對照組</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">視覺大麻線索靈敏度篩檢任務</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">非使用者對照組</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">大腦血氧水平依賴信號變化、主觀渴望、症狀嚴重度相關性</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">大麻</span><span class="tag">功能性磁共振</span><span class="tag">靈敏度</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223691/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-high">高</span>
+          </div>
+          <h3>Cognitive training in the treatment of alcohol use disorder: A systematic review and meta-analysis.</h3>
+          <p class="journal-source">Addiction (Abingdon, England)</p>
+          <p>認知訓練在酒精使用障礙治療中的系統性回顧與 meta 分析，顯示方法性修正與接近方法在短期與長期均表現出降低復醣的效果，特別是接近方法在0-3個月與6-12個月隨訪中均達高 GRADE 證據等級。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">酒精使用障礙個體</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">認知訓練（包括接近修正、注意修正、抑制控制與工作記憶訓練）</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">對照群</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">復醣率、酒精消費量變化</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">酒精</span><span class="tag">認知訓練</span><span class="tag">復醣預防</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223156/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🤰</span>
+            <span class="utility-mid">中</span>
+          </div>
+          <h3>Inpatient Low-Dose Buprenorphine Induction During Pregnancy for Opioid Use Disorders: A Retrospective Case Series.</h3>
+          <p class="journal-source">Journal of addiction medicine</p>
+          <p>懷孕期間住院使用低劑量布哌醇誘導的回顧性病例系列研究，證實此方案可行、安全、不引發預cipitate 脫癮反應，並顯示完成誘導與門診繼續治療之間存在顯著關聯。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">懷孕期間接受布哌醇誘導治療的阿片使用障礙個體</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">住院低劑量布哌醇誘導</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">歷史對照或標準治療</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">誘導完成率、預cipitate 脫癮反應、30天追蹤留存率</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">布哌醇</span><span class="tag">懷孕</span><span class="tag">阿片使用障礙</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223183/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">⚕️</span>
+            <span class="utility-mid">中</span>
+          </div>
+          <h3>Hepatotoxicity Upon Initiation of Oral Naltrexone: A Case Report.</h3>
+          <p class="journal-source">Journal of addiction medicine</p>
+          <p>口服纳曲酮治療啟動後4天出現懷疑藥物引起的肝傷害個案，轉載酶水準顯著升高，提醒臨床上需於啟動納曲酮前後監測肝功能，但文中強調藥物仍為治療酒精使用障礙的一線藥物。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">酒精使用障礙患者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">口服納曲酮</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">肝酶轉氨化酶升高（ALT, AST）、藥物相關性肝傷害</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">納曲酮</span><span class="tag">酒精使用障礙</span><span class="tag">肝功能</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223199/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">❓</span>
+            <span class="utility-low utility-sm">未評估</span>
+          </div>
+          <h3>Flumazenil-Assisted Benzodiazepine Detoxification: Is More Always Better?</h3>
+          <p class="journal-source">Journal of addiction medicine</p>
+          <p>PubMed 未提供摘要，請查閱原文。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223203/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">❓</span>
+            <span class="utility-low utility-sm">未評估</span>
+          </div>
+          <h3>Response to &quot;Flumazenil-Assisted Benzodiazepine Detoxification: Is More Always Better?&quot;.</h3>
+          <p class="journal-source">Journal of addiction medicine</p>
+          <p>PubMed 未提供摘要，請查閱原文。</p>
+          <div class="card-footer">
+            
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223201/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Substance Use Differences by Sexual Orientation and Gender.</h3>
+          <p class="journal-source">Journal of addiction medicine</p>
+          <p>性取向與性別對物質使用模式的影響研究，發現性少數女性更可能近期使用大麻，且性取向與性別之間存在顯著互作，對某些物質（如吸入劑）的使用與性少數身份有普遍關聯。</p>
+          <div class="card-footer">
+            <span class="tag">性少數</span><span class="tag">物質使用</span><span class="tag">性別差異</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43223184/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>The impact of an individualized motivational plan for drug misuse on cognitive outcomes in batterers: a randomized controlled trial.</h3>
+          <p class="journal-source">Addictive behaviors</p>
+          <p>在男性家庭暴力施暴者中，個體化動機計畫輔助藥物減用與認知功能改善（特別是認知靈活性與規劃能力）的隨機對照試驗，顯示藥物減用是認知回復的核心驅動因子，僅在特定藥物條件下（酒精/大麻）才看到認知靈活性改善。</p>
+          <div class="card-footer">
+            <span class="tag">家庭暴力</span><span class="tag">認知恢復</span><span class="tag">藥物減用</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43222903/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📜</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Involuntary civil commitment for severe substance use disorders: A systematic review of clinical outcomes, adverse outcomes and evidence quality.</h3>
+          <p class="journal-source">Addiction (Abingdon, England)</p>
+          <p>嚴重物質使用障礙強制民事承諾之系統性回顧，找到14項研究，多為觀察性設計，方法學風險偏差大，承諾期間與治療內容差異極大，未發現隨機試驗證據，對臨床實踐的建議有限。</p>
+          <div class="card-footer">
+            <span class="tag">強制承諾</span><span class="tag">物質使用障礙</span><span class="tag">證據品質</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43222739/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎓</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Modifying cigarette and vape waste knowledge, harm perceptions, regulatory attitudes, and behavior in college students: Results of a randomized controlled trial.</h3>
+          <p class="journal-source">Nicotine &amp; tobacco research : official journal of the Society for Research on Nicotine and Tobacco</p>
+          <p>大學生接受電子煙/香煙廢棄物教育後，知識與傷害認知顯著提升，加上動機輔導可增加追蹤工具使用與 cigarette 廢棄物知識改善，但單純教育在廢棄物知識上非優於教育加輔導。</p>
+          <div class="card-footer">
+            <span class="tag">電子煙廢棄物</span><span class="tag">大學生</span><span class="tag">知識提升</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43221835/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Biochemical Verification of Self-Reported Smoking Abstinence Among Sexual and Gender Minority Individuals in the SmokefreeSGM Trial.</h3>
+          <p class="journal-source">Substance use &amp; misuse</p>
+          <p>研究驗證了性別與性少數個體自行報告的吸菸戒斷在唾液中可檉檢出的相容性，顯示靈敏度77%、特異度100%，顯示自行報告具有一定效價，但負預測值中 moderate，建議僅對自行報告戒斷者進行生化驗證以優化資源分配。</p>
+          <div class="card-footer">
+            <span class="tag">生物檢證</span><span class="tag">性別少數</span><span class="tag">吸菸戒斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43220113/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>New approved and emerging pharmacological approaches to alcohol use disorder: an updated review of recent clinical studies.</h3>
+          <p class="journal-source">Expert opinion on pharmacotherapy</p>
+          <p>近十年 alkohol 使用障礙新批准與興起的藥物治療綜述，包括奈洛芬、百洛芬、托匹拉瑪、伐巴賓等，以及新興藥物（增長素相關肽-1、迷幻輔助治療）的臨床試驗數據，指出雖藥物管線擴充，但獲批新藥進程緩慢，證據仍不一。</p>
+          <div class="card-footer">
+            <span class="tag">酒精使用障礙</span><span class="tag">藥物更新</span><span class="tag">藥物重劑</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43221682/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🌿</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Recreational cannabis legalization and psychiatric emergency department visits among cannabis patients in California: A repeated-cohort study.</h3>
+          <p class="journal-source">The International journal on drug policy</p>
+          <p>加利福尼亞州娛樂性大麻合法化後，大麻使用障礙患者之後續精神科急訪風險變化的重複群組研究，發現合法化後總體精神科急訪風險增加，特別是參考群體風險顯著上移，提示合法化可能對心理健康產生廣泛影響。</p>
+          <div class="card-footer">
+            <span class="tag">大麻合法化</span><span class="tag">精神科急訪</span><span class="tag">流行病學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43068593/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">物質使用</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">93</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">行為成癮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:12%"></div></div>
+              <span class="topic-count">12</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">尼古丁成癮</span><span class="keyword">大麻使用障礙</span><span class="keyword">認知訓練</span><span class="keyword">酒精使用障礙</span><span class="keyword">懷孕阿片使用障礙</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📨</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>摘要由 AI 產生，未經臨床審閱，請以原文為準。</span>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/addiction-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
