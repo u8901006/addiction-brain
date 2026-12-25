@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Addiction Brain &middot; 成癮醫學文獻日報 &middot; 2026年12月25日</title>
+<meta name="description" content="2026年12月25日 成癮醫學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f1117; --surface: #1a1d27; --line: #2a2d3a; --text: #e8e6e3; --muted: #9ca3af; --accent: #22d3ee; --accent-soft: rgba(34,211,238,0.12); --accent-warm: #f97316; --card-bg: rgba(26,29,39,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: linear-gradient(135deg, #0f1117 0%, #1a1040 50%, #0f1117 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #6366f1); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(34,211,238,0.3); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid rgba(34,211,238,0.3); color: var(--accent); }
+  .badge-count { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); color: #818cf8; }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); backdrop-filter: blur(12px); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(8px); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: rgba(34,211,238,0.3); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), #6366f1); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(34,211,238,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #34d399; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(52,211,153,0.12); border-radius: 4px; }
+  .utility-mid { color: #fbbf24; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(251,191,36,0.12); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(156,163,175,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,17,23,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), #6366f1); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(34,211,238,0.2); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(34,211,238,0.2); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #6366f1); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(8px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Addiction Brain &middot; 成癮醫學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月25日</span>
+        <span class="badge badge-count">📊 15 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA NIM Nemotron 3</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於物質使用多樣性與共病、成癮行為的流行病學圖景，以及新興數位介入與政策影響，臨床重點在於精準評估共病與風險因子。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">🩺</span>
+            <span class="utility-high">高</span>
+          </div>
+          <h3>Alcohol and polysubstance use during suicide attempts: clinical and psychological correlates in a multicenter Spanish cohort.</h3>
+          <p class="journal-source">Addictive behaviors</p>
+          <p>急性酒精或合成藥物使用為自殺企圖的獨特心理與社會特徵，區分酒精單獨使用與合成藥物共使用有助於危機後之精準評估與介入。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">1,380 adults after suicide attempt (Spanish SURVIVE cohort)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">substance use assessment within 2 hours before attempt</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">alcohol-only vs combined alcohol and other drug use vs no acute use</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">psychiatric comorbidity, impulsivity, childhood trauma differences between patterns</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">物質使用</span><span class="tag">自傷</span><span class="tag">雙重診斷</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43240346/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🧠</span>
+            <span class="utility-mid">中</span>
+          </div>
+          <h3>From smoke to syringe and back again: Transitions between injection and non-injection methamphetamine use among men in Los Angeles.</h3>
+          <p class="journal-source">Drug and alcohol dependence</p>
+          <p>MSM 群體間非注射與注射型甲基安非他命使用之轉換模式揭示，刑務近期經歷與伴侶使用為主要影響因子，提示治療需同時處理社會結構與伴侶影響。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">MSM cohort in Los Angeles (2014-2024)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">transition monitoring between methamphetamine use states</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">non-injection vs injection use trajectories</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">transition probabilities and associated psychiatric/social factors</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">興奮劑</span><span class="tag">注射藥物</span><span class="tag">MSM</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43240336/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🌿</span>
+            <span class="utility-mid">中</span>
+          </div>
+          <h3>Greater Δ⁹-tetrahydrocannabinol-induced negative affect is associated with frontostriatal decoupling in young adults who use cannabis.</h3>
+          <p class="journal-source">Drug and alcohol dependence</p>
+          <p>Vermont 合法化後之大麻零售密度極高，青少年暴露於實體與線上廣告普遍，政策需緊縮零售門檻以降低青少年暴露風險。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">young people (12-25 years) in Vermont, US</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">cannabis retail landscape exposure assessment</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">density and proximity to schools vs. policy safeguards</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">adolescent exposure frequency and self-reported marketing contact</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">大麻</span><span class="tag">青少年</span><span class="tag">零售</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43240333/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高</span>
+          </div>
+          <h3>Trends in non-fatal opioid overdose, naloxone access, and naloxone training among people who use drugs in Australia: A repeated cross-sectional survey, 2018-2025.</h3>
+          <p class="journal-source">Drug and alcohol dependence</p>
+          <p>澳洲人民誰使用藥物的人口中，阿片類藥物非致死性過量與奈樂酮獲取與訓練呈顯著上升趨勢，但高危人群仍有顯著落差，提示持續擴大低門檻分發。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">people who inject drugs in Australia (2018-2025)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">naloxone access and training expansion</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">pre- vs post-policy reform periods</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">temporal trends in overdose, access, and training uptake</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">阿片類</span><span class="tag">危害減少</span><span class="tag"> naloxone</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43240334/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📊</span>
+            <span class="utility-high">高</span>
+          </div>
+          <h3>Prevalence and outcomes of co-occurring mental/physical comorbidities and substance use disorders: An atlas umbrella review including 156 systematic reviews with meta-analysis.</h3>
+          <p class="journal-source">European neuropsychopharmacology : the journal of the European College of Neuropsychopharmacology</p>
+          <p>1.5億級別之優質元分析彙整展示，物質使用障礙與精神/身體合併症具有極強跨診斷重疊，特別是 ADHD 21.0% 與抑鬱 36.1% 於阿片使用障礙患者中共存，彰顯整合治療之急迫性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">SUD patients across 156 umbrella reviews (100M+ records)</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">comorbidity pattern identification</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">psychiatric vs somatic dimensions</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">pooled prevalence of psychiatric comorbidity across SUD subtypes</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">雙重診斷</span><span class="tag">流行病學</span><span class="tag">精神合併症</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43008424/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎰</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Problem gambling rates across different gambling formats in a dataset from British Columbia, Canada.</h3>
+          <p class="journal-source">Addictive behaviors</p>
+          <p>不同賭博形式（電子遊戲機、體育博彩、賭場桌遊、宅樂透、電動盒）與問題賭博嚴重度呈顯正相關，多重賭博與線上參與顯著提升風險。</p>
+          <div class="card-footer">
+            <span class="tag">賭博</span><span class="tag">公共衛生</span><span class="tag">風險因子</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43240345/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📢</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Cannabis retail landscape exposure among young people: A descriptive case study from Vermont (United States).</h3>
+          <p class="journal-source">Drug and alcohol dependence</p>
+          <p>Vermont 合法化後大麻零售處暴增，近六成青少年每週至少見到門市，三分之一未滿21歲在社群媒體看到廣告，暴露風險高。</p>
+          <div class="card-footer">
+            <span class="tag">大麻</span><span class="tag">青少年</span><span class="tag">廣告</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43240337/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🏠</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Empirically Deriving a Recovery Housing Typology From a Nationally Representative Survey of Recovery Residences.</h3>
+          <p class="journal-source">Journal of addiction medicine</p>
+          <p>透過潛類分析辨識恢復居住型態，四類模型最佳，其中「同儕導向恢復居住」（35.4%）與「恢復居住」（36.3%）為主要類別，提示需求匹配的重要性。</p>
+          <div class="card-footer">
+            <span class="tag">恢復住房</span><span class="tag">分類</span><span class="tag">需求匹配</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43239796/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🎮</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Anger Bias and Impaired Interference Inhibition During the Ensemble Coding of Threatening Crowd Faces in Internet Gaming Disorder.</h3>
+          <p class="journal-source">Addiction biology</p>
+          <p>IGD 群體在處理脅威人群臉時，早期與晚期電生理標誌皆呈憤怒偏見，顯示認知資源投入以抑制干擾，低頻網路同步功能減少。</p>
+          <div class="card-footer">
+            <span class="tag">網路遊戲</span><span class="tag">電生理</span><span class="tag">情緒處理</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43235557/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👥</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Uncovering the dark side of the moon: a scoping review on ADHD and behavioral addictive disorders in women.</h3>
+          <p class="journal-source">Addictive behaviors reports</p>
+          <p>ADHD 女性於強迫性行為與網路成癮上併有情緒調節困難、創傷史與人際壓力，並表現出較強內化症狀與人際壓力關聯。</p>
+          <div class="card-footer">
+            <span class="tag">ADHD</span><span class="tag">強迫性行為</span><span class="tag">性別差異</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43150981/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔗</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Sexualised drug use and associations with addictive behaviors in a broad sample of Canadian adults: A mixed-methods study.</h3>
+          <p class="journal-source">Addictive behaviors</p>
+          <p>弔體藥物使用在廣大人口中出現，與問題性カンナ비斯使用、強迫性性行為及童年逆境顯著相關，提示需跨性傾向之評估。</p>
+          <div class="card-footer">
+            <span class="tag">性藥物使用</span><span class="tag">カンナ비스</span><span class="tag">成癮</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42648136/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔧</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Supporting Change: An Exploration Into the Impact of Circles of Support and Accountability on STABLE-2007 Risk Factors.</h3>
+          <p class="journal-source">Sexual abuse : a journal of research and treatment</p>
+          <p>COSA 介入被視為對性傾慾、人際關係能力與問題解決能力之風險因子均有幫助，支援其作為治療之補充。</p>
+          <div class="card-footer">
+            <span class="tag">COSA</span><span class="tag">性傾向</span><span class="tag">再insert</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42857986/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📉</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Observed Change in STABLE-2007 Scores Among Adult Males on Parole Participating in Treatment for Sexual Offending.</h3>
+          <p class="journal-source">Sexual abuse : a journal of research and treatment</p>
+          <p>性傾慾與問題解決能力之 STABLE-2007 評分於四年治療中略微下降，分數變動不足以改變整體風險層級，提示分數變動與臨床意義需區分。</p>
+          <div class="card-footer">
+            <span class="tag">性傾向</span><span class="tag">風險評估</span><span class="tag">治療變動</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/42842488/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">📝</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>The Relevance of Self-Report Measures in the Prediction of Recidivism Risk in Individuals Convicted of Sexual Offenses: A Systematic Review.</h3>
+          <p class="journal-source">Trauma, violence &amp; abuse</p>
+          <p>自報量表在性傾向評估中具有一定效價，特に在性相關構念、支持犯罪 cognitions、先前犯罪與攻擊性方面，但需考量社會期望與情境因素。</p>
+          <div class="card-footer">
+            <span class="tag">風險評估</span><span class="tag">自報</span><span class="tag">性傾向</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41554566/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚠️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Hopelessness and Childhood Trauma Experiences in the Relationship Between Technology-Facilitated Sexual Violence and Suicidal Ideation Among Young Women in South Korea: A Moderated Mediation Model.</h3>
+          <p class="journal-source">Journal of interpersonal violence</p>
+          <p>技術介入性暴力與自殺念頭間之媒合機制為 hopelessness， childhood trauma 經驗顯著增強該媒合效應，提示創傷知情介入之需求。</p>
+          <div class="card-footer">
+            <span class="tag">創傷</span><span class="tag">媒合</span><span class="tag">自殺</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/41277285/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">物質使用</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">11</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">行為成癮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:54%"></div></div>
+              <span class="topic-count">6</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">物質使用</span><span class="keyword">成癮行為</span><span class="keyword">雙重診斷</span><span class="keyword">政策</span><span class="keyword">流行病學</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📨</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>摘要由 AI 產生，未經臨床審閱，請以原文為準。</span>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/addiction-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
