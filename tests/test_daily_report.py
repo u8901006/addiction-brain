@@ -184,6 +184,16 @@ class ReportTests(unittest.TestCase):
         _, calls = self.run_report(PAPERS, [response] * 6, expected_error=True)
         self.assertEqual(len(calls), 6)
 
+    def test_502_retries_same_model_before_fallback(self):
+        request = httpx.Request("POST", "https://example.test")
+        ok = httpx.Response(200, json={"choices":[{"message":{"content":'{"market_summary":"report","top_picks":[{"pmid":"123"}],"all_papers":[]}'}}]}, request=request)
+        bad_gateway = httpx.Response(502, request=request)
+        with patch.object(report.time, "sleep") as sleep:
+            html, payloads = self.run_report(PAPERS, [bad_gateway, ok])
+        sleep.assert_called_once_with(20)
+        self.assertEqual([p["model"] for p in payloads], [report.MODEL_NAME, report.MODEL_NAME])
+        self.assertIn(f"分析模型：{report.MODEL_NAME}", html)
+
     def test_both_models_fail_without_writing_html(self):
         request = httpx.Request("POST", "https://example.test")
         retired = httpx.Response(410, request=request)

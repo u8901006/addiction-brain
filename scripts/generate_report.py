@@ -21,7 +21,9 @@ API_BASE = os.environ.get(
 MODEL_NAME = os.environ.get("NVIDIA_MODEL", "nvidia/nemotron-3.5-lightning-30b-a3b")
 
 # mistralai/mistral-large-4-1t-a52b was retired by NVIDIA on 2026-12-15
-# and now returns HTTP 410 Gone.
+# and now returns HTTP 410 Gone. nemotron-3-ultra answered HTTP 404 on
+# 2026-12-26; it is kept as a last resort, so retries on the primary model
+# matter most.
 FALLBACK_MODELS = ["nvidia/nemotron-3-ultra-550b-a55b"]
 
 SYSTEM_PROMPT = (
@@ -331,12 +333,24 @@ def analyze_papers(api_key: str, papers_data: dict) -> dict:
                     wait = 30 * (attempt + 1)
                     time.sleep(wait)
                     continue
+                if e.response.status_code >= 500 and attempt < 2:
+                    # 502/503/504 from NVIDIA are usually brief upstream
+                    # glitches: retry the same model before falling back.
+                    wait = 20 * (attempt + 1)
+                    print(f"[WARN] {model} server error, retrying in {wait}s...", file=sys.stderr)
+                    time.sleep(wait)
+                    continue
                 break
             except httpx.ReadTimeout:
                 print(f"[WARN] {model} timed out on attempt {attempt + 1}", file=sys.stderr)
                 continue
             except httpx.ConnectTimeout:
                 print(f"[WARN] {model} connect timeout on attempt {attempt + 1}", file=sys.stderr)
+                continue
+            except httpx.TransportError as e:
+                print(f"[WARN] {model} network error on attempt {attempt + 1}: {type(e).__name__}", file=sys.stderr)
+                if attempt < 2:
+                    time.sleep(20 * (attempt + 1))
                 continue
             except Exception as e:
                 print(f"[ERROR] {model} failed: {type(e).__name__}: {e}", file=sys.stderr)
