@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Addiction Brain &middot; 成癮醫學文獻日報 &middot; 2026年12月28日</title>
+<meta name="description" content="2026年12月28日 成癮醫學文獻日報，由 AI 自動彙整 PubMed 最新論文"/>
+<style>
+  :root { --bg: #0f1117; --surface: #1a1d27; --line: #2a2d3a; --text: #e8e6e3; --muted: #9ca3af; --accent: #22d3ee; --accent-soft: rgba(34,211,238,0.12); --accent-warm: #f97316; --card-bg: rgba(26,29,39,0.92); }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: linear-gradient(135deg, #0f1117 0%, #1a1040 50%, #0f1117 100%); color: var(--text); font-family: "Noto Sans TC", "PingFang TC", "Helvetica Neue", Arial, sans-serif; min-height: 100vh; overflow-x: hidden; }
+  .container { position: relative; z-index: 1; max-width: 880px; margin: 0 auto; padding: 60px 32px 80px; }
+  header { display: flex; align-items: center; gap: 16px; margin-bottom: 52px; animation: fadeDown 0.6s ease both; }
+  .logo { width: 48px; height: 48px; border-radius: 14px; background: linear-gradient(135deg, var(--accent), #6366f1); display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; box-shadow: 0 4px 20px rgba(34,211,238,0.3); }
+  .header-text h1 { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.3px; }
+  .header-meta { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; align-items: center; }
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; letter-spacing: 0.3px; }
+  .badge-date { background: var(--accent-soft); border: 1px solid rgba(34,211,238,0.3); color: var(--accent); }
+  .badge-count { background: rgba(99,102,241,0.1); border: 1px solid rgba(99,102,241,0.3); color: #818cf8; }
+  .badge-source { background: transparent; color: var(--muted); font-size: 11px; padding: 0 4px; }
+  .summary-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 28px 32px; margin-bottom: 32px; box-shadow: 0 20px 60px rgba(0,0,0,0.3); backdrop-filter: blur(12px); animation: fadeUp 0.5s ease 0.1s both; }
+  .summary-card h2 { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.6px; color: var(--accent); margin-bottom: 16px; }
+  .summary-text { font-size: 15px; line-height: 1.8; color: var(--text); }
+  .section { margin-bottom: 36px; animation: fadeUp 0.5s ease both; }
+  .section-title { display: flex; align-items: center; gap: 10px; font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+  .section-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 14px; flex-shrink: 0; background: var(--accent-soft); }
+  .news-card { background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; padding: 22px 26px; margin-bottom: 12px; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(8px); transition: background 0.2s, border-color 0.2s, transform 0.2s; }
+  .news-card:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); border-color: rgba(34,211,238,0.3); }
+  .news-card.featured { border-left: 3px solid var(--accent); }
+  .news-card.featured:hover { border-color: var(--accent); }
+  .card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .rank-badge { background: linear-gradient(135deg, var(--accent), #6366f1); color: #fff; font-weight: 700; font-size: 12px; padding: 2px 8px; border-radius: 6px; }
+  .emoji-icon { font-size: 18px; }
+  .card-header-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+  .emoji-sm { font-size: 14px; }
+  .news-card h3 { font-size: 15px; font-weight: 600; color: var(--text); margin-bottom: 8px; line-height: 1.5; }
+  .journal-source { font-size: 12px; color: var(--accent); margin-bottom: 8px; opacity: 0.8; }
+  .news-card p { font-size: 13.5px; line-height: 1.75; color: var(--muted); }
+  .card-footer { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { padding: 2px 9px; background: var(--accent-soft); border: 1px solid rgba(34,211,238,0.2); border-radius: 999px; font-size: 11px; color: var(--accent); }
+  .news-card a { font-size: 12px; color: var(--accent); text-decoration: none; opacity: 0.7; margin-left: auto; }
+  .news-card a:hover { opacity: 1; }
+  .utility-high { color: #34d399; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(52,211,153,0.12); border-radius: 4px; }
+  .utility-mid { color: #fbbf24; font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(251,191,36,0.12); border-radius: 4px; }
+  .utility-low { color: var(--muted); font-size: 11px; font-weight: 600; padding: 2px 8px; background: rgba(156,163,175,0.1); border-radius: 4px; }
+  .utility-sm { font-size: 10px; }
+  .pico-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; padding: 12px; background: rgba(15,17,23,0.6); border-radius: 14px; border: 1px solid var(--line); }
+  .pico-item { display: flex; gap: 8px; align-items: baseline; }
+  .pico-label { font-size: 10px; font-weight: 700; color: #fff; background: linear-gradient(135deg, var(--accent), #6366f1); padding: 2px 6px; border-radius: 4px; flex-shrink: 0; }
+  .pico-text { font-size: 12px; color: var(--muted); line-height: 1.4; }
+  .keywords-section { margin-bottom: 36px; }
+  .keywords { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+  .keyword { padding: 5px 14px; background: var(--accent-soft); border: 1px solid rgba(34,211,238,0.2); border-radius: 20px; font-size: 12px; color: var(--accent); cursor: default; transition: background 0.2s; }
+  .keyword:hover { background: rgba(34,211,238,0.2); }
+  .topic-section { margin-bottom: 36px; }
+  .topic-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .topic-name { font-size: 13px; color: var(--muted); width: 100px; flex-shrink: 0; text-align: right; }
+  .topic-bar-bg { flex: 1; height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .topic-bar { height: 100%; background: linear-gradient(90deg, var(--accent), #6366f1); border-radius: 4px; transition: width 0.6s ease; }
+  .topic-count { font-size: 12px; color: var(--accent); width: 24px; }
+  .clinic-banner { margin-top: 48px; animation: fadeUp 0.5s ease 0.4s both; }
+  .clinic-links { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .clinic-link { display: flex; align-items: center; gap: 14px; padding: 18px 24px; background: var(--card-bg); border: 1px solid var(--line); border-radius: 24px; text-decoration: none; color: var(--text); transition: all 0.2s; box-shadow: 0 8px 30px rgba(0,0,0,0.2); backdrop-filter: blur(8px); }
+  .clinic-link:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: 0 12px 40px rgba(0,0,0,0.3); }
+  .clinic-icon { font-size: 28px; flex-shrink: 0; }
+  .clinic-name { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; }
+  .clinic-arrow { font-size: 18px; color: var(--accent); font-weight: 700; }
+  footer { margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--line); font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; animation: fadeUp 0.5s ease 0.5s both; }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @keyframes fadeDown { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  @media (max-width: 600px) { .container { padding: 36px 18px 60px; } .summary-card, .news-card { padding: 20px 18px; } .pico-grid { grid-template-columns: 1fr; } footer { flex-direction: column; gap: 6px; text-align: center; } .topic-name { width: 70px; font-size: 11px; } .clinic-links { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">🧠</div>
+    <div class="header-text">
+      <h1>Addiction Brain &middot; 成癮醫學文獻日報</h1>
+      <div class="header-meta">
+        <span class="badge badge-date">📅 2026年12月28日</span>
+        <span class="badge badge-count">📊 11 篇文獻</span>
+        <span class="badge badge-source">Powered by PubMed + NVIDIA NIM Nemotron 3</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="summary-card">
+    <h2>📋 今日文獻趨勢</h2>
+    <p class="summary-text">今日文獻聚焦於成癮干預的橋樑程式與累積學習機制，以及青少年多行為成癮之人分類。特別是 ED 導向的乙醯胺喹啉啶啟動標準與成癮諮商暴露對處方習慣的影響顯著，同時也探討了年輕族群的行為畫像與特定藥理靶點的潛力。</p>
+  </div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>⭐</span>今日精選 TOP Picks</div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#1</span>
+            <span class="emoji-icon">💊</span>
+            <span class="utility-high">高</span>
+          </div>
+          <h3>Association between addiction consult exposure and provider adoption of buprenorphine initiation.</h3>
+          <p class="journal-source">The American journal on addictions</p>
+          <p>成癮諮商之累積暴露顯著提升非專科醫療提供者獨立啟動舒芬尼羅啟動的比率，揭示 workplace learning 作為提升 OUD 治療可及性之關鍵機制。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">照顧住院 OUD 成人之醫療提供者</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">成癮諮商之累積暴露</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">無諮商暴露 vs 有諮商暴露</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">獨立舒芬尼羅首次啟動之比率</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">成癮諮商</span><span class="tag">舒芬尼羅</span><span class="tag">職場學習</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43059176/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#2</span>
+            <span class="emoji-icon">🏥</span>
+            <span class="utility-high">高</span>
+          </div>
+          <h3>What makes a bridge program a bridge program? Toward evidence-based standards for emergency department-initiated opioid use disorder treatment.</h3>
+          <p class="journal-source">The American journal on addictions</p>
+          <p>提出 ED 乙醯胺喹啉啶啟動 OUD 之證據基準標準，六大要項如同日藥物啟動與 warm handoff 與預期成效直接相關，不完整者雖有價值但未達證據標準。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">ED 乙醯胺喹啉啶 OUD 橋樑程式</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">循證橋樑元素</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">現行實務 vs 循證標準</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">治療啟動率與繼續照護之連結</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">乙醯胺喹啉啶</span><span class="tag">橋樑程式</span><span class="tag">緩和照護</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43042878/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#3</span>
+            <span class="emoji-icon">🧒</span>
+            <span class="utility-mid">中</span>
+          </div>
+          <h3>Latent profiles of addictive-like behaviors: a person-centered analysis of risk and protective factors among adolescents.</h3>
+          <p class="journal-source">Addictive behaviors</p>
+          <p>使用人中心分析識別出三種青少年成癮行為畫像（正常參與、煙霸主導、物質與賭博易感），提供分層介入之依據，顯示普羅型風險因子於跨行為成癮中具有共性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">12-18 歲青少年</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">行為畫像分類</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">三種行為畫像間比較</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">風險與防護因子之分佈差異</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">青少年</span><span class="tag"> latent profile analysis</span><span class="tag">跨行為成癮</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43067258/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#4</span>
+            <span class="emoji-icon">🙏</span>
+            <span class="utility-mid">中</span>
+          </div>
+          <h3>Religiosity and social support as protective factors in the relation of racism with alcohol use and problems among Black adults.</h3>
+          <p class="journal-source">Addictive behaviors</p>
+          <p>宗教性與社會支持作為種族主 Stress 與酒精使用/問題關聯之防護因子，特別是日常靈性經驗與社群支持在降低酒精傷害方面具潛力。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">黑人成年人</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">宗教性與社會支持介入</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">低 vs 高防護因子水平</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">酒精使用結果之moderation effect</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">酒精</span><span class="tag">種族差異</span><span class="tag">防護因子</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43067259/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card featured">
+          <div class="card-header">
+            <span class="rank-badge">#5</span>
+            <span class="emoji-icon">📱</span>
+            <span class="utility-low">低</span>
+          </div>
+          <h3>From analog to digital: the fatal evolution of technology-mediated atypical sexual practices.</h3>
+          <p class="journal-source">La Clinica terapeutica</p>
+          <p>技術介入如何隨著時間進化放大異常性行為風險，三則個案顯示自殺、意外死亡風險在科技介入下增加，凸顯成癮評估中數位足跡之重要性。</p>
+          
+            <div class="pico-grid">
+              <div class="pico-item"><span class="pico-label">P</span><span class="pico-text">涉及科技介入之異常性行為個案</span></div>
+              <div class="pico-item"><span class="pico-label">I</span><span class="pico-text">技術媒介之性行為變異</span></div>
+              <div class="pico-item"><span class="pico-label">C</span><span class="pico-text">傳統 vs 數位時代實踐</span></div>
+              <div class="pico-item"><span class="pico-label">O</span><span class="pico-text">危險結果發生率增加</span></div>
+            </div>
+          <div class="card-footer">
+            <span class="tag">成癮</span><span class="tag">數位媒體</span><span class="tag">風險評估</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43170621/" target="_blank">閱讀原文 &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class='section'><div class='section-title'><span class='section-icon'>📚</span>其他值得關注的文獻</div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Approach bias modification modulates control and reward circuits while strengthening emotion-action coupling in internet gaming disorder.</h3>
+          <p class="journal-source">Addictive behaviors</p>
+          <p>探討曲克老妥對人 iPSC 來源前腦神經元之分子機制，發現 ER 壓力通路被調節，導致神經元活性降低與代謝重組，提供新之分子靶點觀點。</p>
+          <div class="card-footer">
+            <span class="tag">曲克老妥</span><span class="tag">神經生物學</span><span class="tag">mitochondrial function</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43056771/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">👥</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>A scoping review mapping the role of rural peer support service models in substance use and mental health care.</h3>
+          <p class="journal-source">The American journal on addictions</p>
+          <p>在地區同儕支援模式於物質使用與心理健康照護中的角色，雖報導改善介入與鏈結，但證據基礎有限，農村隔離與污名仍為主要障礙。</p>
+          <div class="card-footer">
+            <span class="tag">同儕支援</span><span class="tag">農村</span><span class="tag">危害減少</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43059606/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">⚕️</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Wernicke encephalopathy after initiation of thyroid hormone replacement therapy in a patient with liver cirrhosis and hypothyroidism: A case report.</h3>
+          <p class="journal-source">Nutrition in clinical practice : official publication of the American Society for Parenteral and Enteral Nutrition</p>
+          <p>老年肝硬化合併甲狀腺功能低下於停用甲狀腺素後出現韋尼克氏腦病，提醒臨床上應在啟動甲狀腺素前評估硫胺酸狀況。</p>
+          <div class="card-footer">
+            <span class="tag">硫胺酸</span><span class="tag">肝硬化</span><span class="tag">營養風險</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43243558/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🔬</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Topiramate modulates neuronal activity and mitochondrial remodeling and function.</h3>
+          <p class="journal-source">Neuropharmacology</p>
+          <p>曲克老妥在 iPSC 衍生神經元中調節內質網壓力與ミトコンドリア 重組，證實其降低神經元興奮性之機制，非直接成癮治療證據。</p>
+          <div class="card-footer">
+            <span class="tag">曲克老妥</span><span class="tag">神經元活性</span><span class="tag">mitochondrial remodeling</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43216679/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">💊</span>
+            <span class="utility-mid utility-sm">中</span>
+          </div>
+          <h3>Differential influence of a subtype selective KCa2.3 channel positive modulator on alcohol-related behaviors in mice.</h3>
+          <p class="journal-source">Neuropharmacology</p>
+          <p>KCa2.3 選擇性正模因 SKC459 減少酒精飲酒行為於雄性小鼠，但未影響運動活動或 novelty-suppressed feeding 表現，具潛在藥物開發價值。</p>
+          <div class="card-footer">
+            <span class="tag">酒精依賴</span><span class="tag">KCa2.3</span><span class="tag">藥物開發</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43205823/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="card-header-row">
+            <span class="emoji-sm">🧪</span>
+            <span class="utility-low utility-sm">低</span>
+          </div>
+          <h3>Wafer-Scale Uniform Graphene Buffer Layer on SiC by Liquid-Phase Atomic-Layer Exfoliation for III-Nitride Remote Epitaxy.</h3>
+          <p class="journal-source">Advanced materials (Deerfield Beach, Fla.)</p>
+          <p>液相原子層剝離製備大規模均一石墨烯緩衝層，適用於 III-氮化物遠端外延，屬材料科學文獻，非成癮醫學核心主題。</p>
+          <div class="card-footer">
+            <span class="tag">石墨烯</span><span class="tag">遠端外延</span><span class="tag">材料科學</span>
+            <a href="https://pubmed.ncbi.nlm.nih.gov/43244509/" target="_blank">PubMed &rarr;</a>
+          </div>
+        </div></div>
+
+  <div class='topic-section section'><div class='section-title'><span class='section-icon'>📊</span>主題分佈</div>
+            <div class="topic-row">
+              <span class="topic-name">物質使用</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:100%"></div></div>
+              <span class="topic-count">5</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">行為成癮</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:60%"></div></div>
+              <span class="topic-count">3</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">心理治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">藥物治療</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div>
+            <div class="topic-row">
+              <span class="topic-name">公共衛生</span>
+              <div class="topic-bar-bg"><div class="topic-bar" style="width:40%"></div></div>
+              <span class="topic-count">2</span>
+            </div></div>
+
+  <div class='keywords-section section'><div class='section-title'><span class='section-icon'>🏷️</span>關鍵字</div><div class='keywords'><span class="keyword">成癮醫學</span><span class="keyword">臨床實務</span><span class="keyword">循證醫學</span><span class="keyword">橋樑程式</span><span class="keyword">青少年成癮</span></div></div>
+
+  <div class="clinic-banner">
+    <div class="clinic-links">
+      <a href="https://www.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">🏥</span>
+        <span class="clinic-name">李政洋身心診所首頁</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+      <a href="https://blog.leepsyclinic.com/" class="clinic-link" target="_blank">
+        <span class="clinic-icon">📨</span>
+        <span class="clinic-name">訂閱電子報</span>
+        <span class="clinic-arrow">→</span>
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    <span>摘要由 AI 產生，未經臨床審閱，請以原文為準。</span>
+    <span>資料來源：PubMed &middot; 分析模型：nvidia/nemotron-3.5-lightning-30b-a3b</span>
+    <span><a href="https://github.com/u8901006/addiction-brain">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
